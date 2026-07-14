@@ -1,0 +1,161 @@
+.section {
+  width: 100%;
+  min-height: clamp(560px, 67vh, 720px);
+  padding: clamp(82px, 10vw, 132px) 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.container {
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.quoteMark {
+  height: 68px;
+  margin-bottom: 12px;
+  color: var(--color-primary);
+  font-family: var(--font-serif);
+  font-size: clamp(88px, 10vw, 126px);
+  line-height: 1;
+}
+
+.testimonial {
+  margin: 0;
+  animation: testimonialEnter 450ms ease both;
+}
+
+.testimonial > p {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-serif);
+  font-size: clamp(29px, 4vw, 46px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+}
+
+.attribution {
+  margin-top: clamp(30px, 4vw, 42px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.attribution > span {
+  width: 34px;
+  height: 1px;
+  flex: 0 0 auto;
+  background: var(--color-primary);
+}
+
+.attribution cite {
+  color: rgba(59, 50, 46, 0.68);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.indicators {
+  margin-top: clamp(34px, 5vw, 48px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.indicator {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.indicator span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d9d2cc;
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+
+.indicator[aria-current='true'] span {
+  background: var(--color-primary);
+  transform: scale(1.25);
+}
+
+.indicator:hover span {
+  background: rgba(182, 90, 43, 0.62);
+}
+
+.indicator:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -4px;
+}
+
+@keyframes testimonialEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    min-height: 520px;
+    padding: 76px 22px 82px;
+  }
+  .container { max-width: 700px; }
+  .quoteMark { height: 58px; }
+}
+
+@media (max-width: 480px) {
+  .section {
+    min-height: 0;
+    padding: 64px 18px 68px;
+  }
+  .quoteMark {
+    height: 48px;
+    margin-bottom: 8px;
+  }
+  .testimonial > p {
+    font-size: clamp(25px, 8vw, 34px);
+    line-height: 1.42;
+  }
+  .attribution {
+    margin-top: 28px;
+    gap: 10px;
+  }
+  .attribution > span { width: 24px; }
+  .attribution cite {
+    max-width: 230px;
+    font-size: 9px;
+    line-height: 1.6;
+    letter-spacing: 0.16em;
+  }
+  .indicators { margin-top: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonial { animation: none; }
+  .indicator span { transition: none; }
+}

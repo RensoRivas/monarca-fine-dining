@@ -1,0 +1,132 @@
+.hero {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 100px);
+  min-height: 620px;
+  background-image: url('../../assets/hero/monarca-hero.jpg');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(20, 13, 9, 0.28), rgba(20, 13, 9, 0.48));
+}
+.content {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 64px 20px 96px;
+  color: white;
+  text-align: center;
+}
+.lead {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: clamp(10px, 1.2vw, 13px);
+  font-weight: 600;
+  letter-spacing: clamp(5px, 0.75vw, 9px);
+}
+.title {
+  margin: 16px 0 28px;
+  font-family: var(--font-serif);
+  font-size: clamp(64px, 10vw, 138px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+}
+.ctas > * {
+  min-width: 174px;
+  padding: 14px 22px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.ctas > *:last-child {
+  color: white;
+  border-color: rgba(255, 255, 255, 0.68);
+  background: rgba(255, 255, 255, 0.06);
+}
+.ctas > *:hover { transform: translateY(-1px); }
+.ctas > *:focus-visible,
+.scrollCue:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+.scrollCue {
+  position: absolute;
+  z-index: 1;
+  bottom: 34px;
+  left: 50%;
+  width: 42px;
+  height: 42px;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.scrollCue span {
+  width: 12px;
+  height: 12px;
+  border-right: 1px solid rgba(255, 255, 255, 0.9);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.9);
+  transform: rotate(45deg) translate(-2px, -2px);
+}
+
+@media (max-width: 768px) {
+  .hero {
+    height: calc(100svh - 76px);
+    min-height: 540px;
+    background-position: 58% center;
+  }
+  .overlay {
+    background: linear-gradient(180deg, rgba(20, 13, 9, 0.4), rgba(20, 13, 9, 0.62));
+  }
+  .content {
+    max-width: 480px;
+    padding: 52px 20px 88px;
+  }
+  .lead {
+    font-size: clamp(10px, 2.8vw, 12px);
+    letter-spacing: clamp(4px, 1.2vw, 6px);
+  }
+  .title {
+    margin: 18px 0 30px;
+    font-size: clamp(56px, 17vw, 88px);
+  }
+  .ctas {
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .ctas > * {
+    width: min(100%, 240px);
+    min-height: 48px;
+  }
+  .ctas > *:last-child {
+    color: white;
+    border-color: rgba(255, 255, 255, 0.92);
+    background: rgba(15, 10, 8, 0.46);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero { min-height: 520px; background-position: 60% center; }
+  .content { max-width: 400px; padding-bottom: 78px; }
+  .title { font-size: clamp(54px, 18vw, 76px); }
+  .scrollCue { bottom: 20px; }
+}

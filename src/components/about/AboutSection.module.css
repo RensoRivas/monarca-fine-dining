@@ -1,0 +1,127 @@
+.about {
+  padding: clamp(80px, 9vw, 124px) 24px clamp(72px, 8vw, 108px);
+  background: var(--color-bg);
+  overflow: hidden;
+}
+.container {
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(380px, 0.82fr);
+  gap: clamp(56px, 7vw, 104px);
+  align-items: center;
+}
+.textBlock {
+  max-width: 590px;
+}
+.title {
+  margin: 0 0 28px;
+  font-family: var(--font-serif);
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+.title em {
+  color: var(--color-primary);
+  font-weight: 400;
+}
+.lead {
+  margin: 0 0 18px;
+  color: rgba(59, 50, 46, 0.72);
+  font-size: 16px;
+  line-height: 1.8;
+}
+.signature {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 34px;
+}
+.signatureLine {
+  width: 46px;
+  height: 1px;
+  flex: 0 0 auto;
+  background: var(--color-primary);
+}
+.signature p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+.imageBlock {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  padding-bottom: 30px;
+}
+.image {
+  display: block;
+  width: 100%;
+  height: clamp(480px, 55vw, 650px);
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+  filter: saturate(0.45) contrast(1.03);
+}
+.michelinCard {
+  position: absolute;
+  left: -34px;
+  bottom: 0;
+  min-width: 168px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #fffaf5;
+  background: var(--color-primary);
+  border-radius: 6px;
+  box-shadow: 0 12px 28px rgba(59, 32, 20, 0.18);
+}
+.michelinCard strong {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1;
+}
+.michelinCard span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+@media (max-width: 900px) {
+  .about { padding: 76px 24px 74px; }
+  .container {
+    grid-template-columns: 1fr;
+    gap: 52px;
+  }
+  .textBlock { max-width: 680px; }
+  .imageBlock {
+    width: min(100%, 680px);
+    margin: 0 auto;
+    padding: 0 0 30px 28px;
+  }
+  .image { height: clamp(440px, 80vw, 620px); }
+  .michelinCard { left: 0; }
+}
+
+@media (max-width: 480px) {
+  .about { padding: 58px 18px 56px; }
+  .container { gap: 38px; }
+  .title { margin-bottom: 22px; }
+  .lead { font-size: 15px; line-height: 1.72; }
+  .signature { margin-top: 28px; gap: 12px; }
+  .signatureLine { width: 34px; }
+  .imageBlock { padding-left: 16px; padding-bottom: 26px; }
+  .image { height: clamp(400px, 126vw, 540px); border-radius: 8px; }
+  .michelinCard {
+    min-width: 148px;
+    padding: 17px 19px;
+  }
+  .michelinCard strong { font-size: 26px; }
+  .michelinCard span { font-size: 9px; }
+}
